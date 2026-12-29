@@ -1,0 +1,139 @@
+@font-face { font-family: Besley; font-weight: 520; font-display: swap; src: url('/fonts/besley-520.woff2') format('woff2'); }
+@font-face { font-family: 'Libre Franklin'; font-weight: 400 700; font-display: swap; src: url('/fonts/libre-franklin.woff2') format('woff2'); }
+
+/* Lettering is bone, everything behind it is dark paint. Each room has its own paint: the one from src/plan.js as it looks under the lamps, a shade darker for the last room. */
+:root {
+  --bone: #E4DDD2;
+  --steel: #2B2C2D;
+  --wall: #2B2C2D;
+  --display: Besley, Rockwell, Georgia, serif;
+  --text: 'Libre Franklin', 'Franklin Gothic Medium', 'Segoe UI', sans-serif;
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s6: 3rem; --s8: 4rem; --s12: 6rem;
+  --edge: var(--s8);
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+#top { --wall: #3A3730; }
+#internship { --wall: #3E3224; }
+#cryptopal { --wall: #272D23; }
+#plate-reader { --wall: #3B3B38; }
+#voltwise { --wall: #40241F; }
+#driftline { --wall: #1F2327; }
+#finger-counter { --wall: #372D20; }
+#others { --wall: #2E2E24; }
+#about, #contact { --wall: #5A5040; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--steel); color: var(--bone); color-scheme: dark; scrollbar-color: #8E887E var(--steel); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { font: 400 clamp(1.0625rem, .98rem + .18vw, 1.25rem)/1.55 var(--text); overflow-x: clip; }
+h1, h2, .mail { font-family: var(--display); font-weight: 520; line-height: 1.12; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.25rem, 1.6rem + 1.8vw, 3.75rem); margin-bottom: var(--s3); }
+h2 { font-size: clamp(2rem, 1.5rem + 1.25vw, 3.125rem); text-wrap: balance; margin-bottom: var(--s3); }
+p { text-wrap: pretty; }
+p + p { margin-top: var(--s2); }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .24em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; border-radius: 1px; }
+
+.lead { font-size: clamp(1.1875rem, 1.05rem + .4vw, 1.5rem); line-height: 1.45; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); margin-top: var(--s3); font-weight: 600; }
+p + .links { margin-top: var(--s3); }
+.links a:not(.go) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.go { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.25rem; background: var(--bone); color: #1F2021; border-radius: 2px; text-decoration: none; transition: background-color .35s var(--ease); }
+.go:hover { background: #fff8ec; }
+.go:active { background: #cfc7ba; }
+.mail { font-size: clamp(1.125rem, 4.9vw, 2.75rem); margin-bottom: var(--s2); }
+.mail a { text-underline-offset: .2em; }
+.more { display: grid; gap: var(--s2); }
+.more a, .more b { font-weight: 600; }
+.more p { font-size: 1rem; line-height: 1.45; }
+.nb { white-space: nowrap; }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { position: fixed; z-index: 5; left: var(--s2); top: var(--s2); padding: var(--s1) var(--s2); background: var(--bone); color: #1F2021; }
+
+.bar { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; justify-content: flex-end; align-items: center; gap: var(--s4); padding: var(--s2) max(var(--edge), 50vw - 45rem + var(--edge)); font-size: 1rem; font-weight: 500; pointer-events: none; }
+.bar a, .bar summary { display: inline-flex; align-items: center; min-height: 2.75rem; pointer-events: auto; }
+.bar .me { margin-right: auto; text-decoration: none; font-weight: 600; }
+.bar nav { display: flex; gap: var(--s3); }
+.jump { position: relative; pointer-events: auto; }
+.jump summary { cursor: pointer; list-style: none; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .24em; }
+.jump summary:hover, .jump[open] summary { text-decoration-thickness: .14em; }
+.jump summary::-webkit-details-marker { display: none; }
+.jump ul { position: absolute; right: calc(var(--s2) * -1); top: 100%; width: max-content; padding: var(--s1) var(--s3) var(--s1) var(--s2); background: var(--steel); border-radius: 2px; box-shadow: 0 1rem 3rem rgb(0 0 0 / .45); }
+.jump li a { width: 100%; text-decoration: none; }
+.jump li a:hover { text-decoration: underline; text-decoration-thickness: .06em; }
+
+/* The page as a document: one paint and one still picture per project. */
+#stage, .only-3d { display: none; }
+.stop { background: var(--wall); }
+.copy { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); column-gap: var(--s8); align-items: center; max-width: 90rem; margin: auto; padding: var(--s12) var(--edge); }
+.still img { display: block; width: 100%; height: auto; }
+
+/* The page as a walk: the text holds still on the left, and the room is behind it. On very wide screens both move in from the side. */
+.is-3d { --edge: max(var(--s8), (100vw - 190lvh) / 2 + var(--s8)); }
+.is-3d #stage { display: block; position: fixed; inset: 0; width: 100%; height: 100lvh; }
+.is-3d .only-3d { display: block; }
+.is-3d .still { display: none; }
+/* Whatever passes behind the menu goes by in the dark. */
+.is-3d .bar { position: fixed; padding-inline: var(--edge); }
+.is-3d .bar::before { content: ''; position: absolute; z-index: -1; inset: 0 0 -.75rem; background: linear-gradient(rgb(16 15 14 / .78), rgb(16 15 14 / .7) 60%, transparent); }
+.is-3d main { position: relative; }
+.is-3d .stop { background: none; }
+.is-3d .stop::after { content: ''; display: block; height: var(--pin, 60svh); }
+.is-3d .copy { position: sticky; top: 0; min-height: 100svh; max-width: none; grid-template-columns: minmax(0, var(--wide, clamp(21rem, 25vw, 30rem))); padding: 5.5rem var(--edge) var(--s6); }
+.is-3d #top { --pin: 40svh; --wide: clamp(24rem, 35vw, 38rem); }
+.is-3d :is(#cryptopal, #voltwise) { --pin: 180svh; }
+.is-3d #plate-reader { --pin: 200svh; }
+.is-3d #internship { --pin: 90svh; }
+.is-3d #others { --pin: 270svh; --wide: clamp(21rem, 27vw, 32rem); }
+.is-3d #about { --pin: 30svh; }
+.is-3d #contact { --pin: 0; --wide: 40rem; }
+.is-3d .bar .me { opacity: 0; visibility: hidden; transition: opacity .35s var(--ease), visibility .35s; }
+.is-3d:not([data-at='top']) .bar .me { opacity: 1; visibility: visible; }
+.is-3d .more { gap: .625rem; }
+.is-3d .more li { opacity: .8; transition: opacity .35s var(--ease); }
+.is-3d .more li.on, .is-3d .more li:is(:hover, :focus-within) { opacity: 1; }
+
+/* Low screens: a small laptop, or a phone on its side. */
+@media (max-height: 800px) and (min-aspect-ratio: 21/20) {
+  .is-3d { font-size: 94%; }
+  .is-3d body { font-size: 1rem; line-height: 1.5; }
+  .is-3d .copy { padding-block: 5rem var(--s4); }
+  .is-3d :is(h1, h2) { margin-bottom: var(--s2); }
+}
+@media (max-height: 560px) {
+  .is-3d { font-size: 85%; --edge: max(var(--s6), env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .is-3d .copy { padding-block: 5rem var(--s3); }
+}
+
+/* Picture above, text below. The same condition is in src/main.js. */
+@media (max-width: 859px) and (min-height: 561px), (max-aspect-ratio: 21/20) {
+  :root, .is-3d { --edge: var(--s3); }
+  .bar { padding-block: var(--s1); }
+  .bar .me { display: none; }
+  .bar nav { gap: 1.125rem; }
+  /* The list hangs from the whole bar, otherwise a small phone cuts it off on the left. */
+  .jump { position: static; }
+  .jump ul { right: var(--edge); }
+  h1 { font-size: clamp(2.125rem, 1.2rem + 3.6vw, 3.25rem); margin-bottom: var(--s2); }
+  h2 { font-size: clamp(1.875rem, 1.2rem + 2.9vw, 2.75rem); margin-bottom: var(--s2); }
+  .copy { grid-template-columns: minmax(0, 1fr); row-gap: var(--s4); padding-block: var(--s8); }
+
+  .is-3d { --picture: 52svh; scroll-padding: var(--picture) 0 3rem; background: #1B1A18; scrollbar-color: #8E887E #1B1A18; }
+  /* The text goes on under the picture. The strip hides the edge between the two. */
+  .is-3d #stage { z-index: 1; height: var(--picture); }
+  .is-3d main::before { content: ''; position: fixed; z-index: 2; inset: calc(var(--picture) - 4.5rem) 0 auto; height: 5.5rem; background: linear-gradient(transparent, #1B1A18 68%, #1B1A18 84%, transparent); pointer-events: none; }
+  .is-3d main { padding-top: var(--picture); }
+  .is-3d .copy { min-height: 74svh; grid-template-columns: minmax(0, 38rem); align-content: start; padding: var(--s1) var(--edge) var(--s4); }
+  .is-3d #contact .copy { min-height: 48svh; }
+  .is-3d #others { --pin: 180svh; }
+}
+
+/* On paper: black on white, without the dark rooms. */
+@media print {
+  html, body, .stop { background: none; color: #000; }
+  .bar, .skip, .still, .only-3d { display: none; }
+  .copy { display: block; padding: 0 0 var(--s3); }
+  .stop { break-inside: avoid; }
+  .go { padding: 0; background: none; color: inherit; text-decoration: underline; }
+}
